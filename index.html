@@ -113,7 +113,7 @@ footer a{color:var(--gold)}
   <div class="wrap">
     <nav class="nav">
       <a class="brand" href="#"><img src="img/logo.png" alt="BuzzIn logo"><span>Buzz<b>In</b> Coach</span></a>
-      <a class="btn btn-gold" href="#join">Join the waitlist</a>
+      <a class="btn btn-gold" href="https://app.buzzincoach.com/">Start free trial</a>
     </nav>
     <div class="hero-grid">
       <div>
@@ -122,7 +122,7 @@ footer a{color:var(--gold)}
         <p class="lead">Competition-style questions for students in grades 5 and up, read clue by clue by a moderator voice, the way it happens at a bee. Buzz early, score more, and learn why every answer is right.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#demo">Try 5 questions free</a>
-          <a class="btn btn-ghost" href="#join">Get early access</a>
+          <a class="btn btn-ghost" href="#join">See pricing</a>
         </div>
         <div class="stats">
           <div><b>5,275</b>History Bee–style questions</div>
@@ -178,8 +178,8 @@ footer a{color:var(--gold)}
           <span class="eyebrow" style="color:var(--gold-d)">Round complete</span>
           <div class="big"><span id="endScore">0</span> / 20</div>
           <span class="rank" id="endRank"></span>
-          <p class="section-sub" style="margin:18px auto 22px">That was 5 of more than 5,000 questions. Join the waitlist and be first in when BuzzIn Coach opens.</p>
-          <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" href="#join">Join the waitlist</a><button class="btn" style="background:#f3edf8;color:var(--purple2)" id="againBtn">Play again</button></div>
+          <p class="section-sub" style="margin:18px auto 22px">That was 5 of more than 5,000 questions. Try them all free for 7 days.</p>
+          <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" href="https://app.buzzincoach.com/">Start free trial</a><button class="btn" style="background:#f3edf8;color:var(--purple2)" id="againBtn">Play again</button></div>
         </div>
       </div>
     </div>
@@ -215,25 +215,12 @@ footer a{color:var(--gold)}
 <section id="join">
   <div class="wrap">
     <div class="join-card">
-      <span class="eyebrow" style="color:var(--gold-d)">Early access</span>
-      <h2>Join the waitlist</h2>
-      <p class="small" style="font-size:16px">Be first in when BuzzIn Coach opens. For parents and teachers: we only ask for your email.</p>
-      <form id="joinForm" novalidate>
-        <label for="email">Parent or teacher email</label>
-        <input type="email" id="email" required placeholder="you@example.com" autocomplete="email">
-        <label for="grade">Student grade</label>
-        <select id="grade"><option value="">Choose one</option><option>3 or younger</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>High school</option><option>Teacher or coach</option></select>
-        <label>Which bees?</label>
-        <div class="checks">
-          <label><input type="checkbox" value="history" checked>History</label>
-          <label><input type="checkbox" value="geography">Geography</label>
-          <label><input type="checkbox" value="science">Science</label>
-          <label><input type="checkbox" value="math">Math</label>
-        </div>
-        <div class="controls"><button class="btn btn-gold" type="submit" id="joinBtn">Join the waitlist</button></div>
-        <div class="form-msg" id="formMsg"></div>
-        <p class="small">No spam. We'll write when the doors open. You can ask us to delete your email at any time.</p>
-      </form>
+      <span class="eyebrow" style="color:var(--gold-d)">Now open</span>
+      <h2>Start your 7-day free trial</h2>
+      <p class="small" style="font-size:16px">For parents and coaches. Sign in with your email, add your students, and start practicing today.</p>
+      <p class="small" style="font-size:16px">After the trial: <b>$59.99 a month per student</b>, plus any applicable tax. Cancel anytime before the trial ends and you won't be charged.</p>
+      <div class="controls"><a class="btn btn-gold" href="https://app.buzzincoach.com/">Start free trial</a></div>
+      <p class="small">Questions? <a href="mailto:support@buzzincoach.com">support@buzzincoach.com</a></p>
     </div>
   </div>
 </section>
@@ -325,20 +312,6 @@ $('answerIn').addEventListener('keydown', e => { if (e.key === 'Enter') submit()
 document.addEventListener('keydown', e => { if (e.code === 'Space' && (state === 'reading' || state === 'pause') && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); buzz(); } });
 renderTrack();
 
-$('joinForm').addEventListener('submit', async e => {
-  e.preventDefault(); const email = $('email').value.trim(), msg = $('formMsg');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.style.color = 'var(--red)'; msg.textContent = 'Please enter a valid email.'; return; }
-  const bees = [...document.querySelectorAll('.checks input:checked')].map(c => c.value);
-  let demo = null; try { const v = localStorage.getItem('bz_demo'); if (v !== null) demo = +v; } catch(_) {}
-  $('joinBtn').disabled = true; msg.style.color = 'var(--muted)'; msg.textContent = 'Saving…';
-  try {
-    const r = await fetch(SUPA_URL + '/rest/v1/waitlist', { method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ email, grade: $('grade').value || null, bees, demo_score: demo, source: new URLSearchParams(location.search).get('src') || 'site' }) });
-    if (r.ok || r.status === 409) { msg.style.color = '#15803d'; msg.textContent = r.status === 409 ? "You're already on the list. See you at launch!" : "You're on the list! We'll email you when BuzzIn Coach opens."; e.target.reset(); }
-    else throw new Error(r.status);
-  } catch (err) { msg.style.color = 'var(--red)'; msg.textContent = 'Something went wrong. Please try again in a minute.'; }
-  $('joinBtn').disabled = false;
-});
 </script>
 </body>
 </html>
