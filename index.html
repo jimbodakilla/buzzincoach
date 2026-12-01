@@ -313,5 +313,11 @@ document.addEventListener('keydown', e => { if (e.code === 'Space' && (state ===
 renderTrack();
 
 </script>
+<script>
+/* 12/1: source tag (?ref=yt) rides along to the app so we know which families came from YouTube. First touch, no personal data. */
+(function(){var r='';try{r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!/^[a-z0-9-]{1,32}$/.test(r))r='';
+if(r&&!localStorage.getItem('bz_ref'))localStorage.setItem('bz_ref',r);r=localStorage.getItem('bz_ref')||r;}catch(e){}
+if(!r)return;document.querySelectorAll('a[href^="https://app.buzzincoach.com"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',r);a.href=u.toString();});})();
+</script>
 </body>
 </html>
